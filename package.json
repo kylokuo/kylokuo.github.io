@@ -1,0 +1,12 @@
+{
+  "name": "guo-xiangyu-homepage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "build": "astro build && node scripts/portable.mjs",
+    "preview": "astro preview --host 127.0.0.1 --port 4173"
+  },
+  "dependencies": { "astro": "7.4.14" }
+}

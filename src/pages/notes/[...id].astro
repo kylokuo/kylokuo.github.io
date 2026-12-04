@@ -1,0 +1,15 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+export async function getStaticPaths() {
+  const notes = (await getCollection('notes')).filter(n => !n.data.draft);
+  return notes.map(note => ({ params: { id: note.id }, props: { note } }));
+}
+const { note } = Astro.props;
+const { Content } = await render(note);
+const root = '../'.repeat(note.id.split('/').length + 1);
+---
+<Layout title={`${note.data.title} · 郭翔宇`} description={note.data.description} root={root}>
+  <header class="note-header section-wrap"><a class="wordmark" href={root}><span class="brand-mark">g<span>x</span></span><span>XIANGYU GUO</span></a><a class="note-back" href={`${root}#work`}>← 返回作品与记录</a></header>
+  <main class="note-main" id="main"><p class="eyebrow">{note.data.label} · {note.data.date.toISOString().slice(0,10)}</p><h1>{note.data.title}</h1><p class="note-description">{note.data.description}</p><article class="prose"><Content /></article><a class="button button-secondary" href={`${root}#work`}>← 浏览更多内容</a></main>
+</Layout>
