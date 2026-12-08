@@ -10,6 +10,7 @@ const notes = defineCollection({
     label: z.string().default('文章'),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
+    lang: z.enum(['zh', 'en']).default('zh'),
   }),
 });
 

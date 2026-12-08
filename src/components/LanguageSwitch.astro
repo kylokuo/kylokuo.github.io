@@ -1,0 +1,18 @@
+---
+import type { Locale } from '../i18n/ui';
+interface Props { locale: Locale; root: string; preserveSection?: boolean }
+const { locale, root, preserveSection = true } = Astro.props;
+---
+<nav class="language-switch" aria-label={locale === 'en' ? 'Language' : '语言'} data-preserve-section={preserveSection || undefined}>
+  <a href={root} lang="zh-CN" hreflang="zh-CN" aria-current={locale === 'zh' ? 'page' : undefined} aria-label="切换为中文">ZH</a>
+  <a href={`${root}en/`} lang="en" hreflang="en" aria-current={locale === 'en' ? 'page' : undefined} aria-label="Switch to English">EN</a>
+</nav>
+<script>
+  // Keep the reader in the same section. Ordinary links also work without JS.
+  const switches = document.querySelectorAll<HTMLAnchorElement>('.language-switch[data-preserve-section] a');
+  function updateLanguageLinks() {
+    switches.forEach(link => { link.hash = window.location.hash; });
+  }
+  updateLanguageLinks();
+  window.addEventListener('hashchange', updateLanguageLinks);
+</script>

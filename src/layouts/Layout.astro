@@ -1,11 +1,14 @@
 ---
 import '../styles/global.css';
 import { profile } from '../data/profile';
-interface Props { title?: string; description?: string; root?: string }
-const { title = `${profile.name} · 临床、科研与创造`, description = profile.intro, root = './' } = Astro.props;
+import { translator, type Locale } from '../i18n/ui';
+interface Props { title?: string; description?: string; root?: string; locale?: Locale; homeAlternates?: boolean }
+const { title = `${profile.name} · 临床、科研与创造`, description = profile.intro, root = './', locale = 'zh', homeAlternates = false } = Astro.props;
+const t = translator(locale);
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
 ---
 <!doctype html>
-<html lang="zh-CN">
+<html lang={locale === 'en' ? 'en' : 'zh-CN'}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,11 +18,18 @@ const { title = `${profile.name} · 临床、科研与创造`, description = pro
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:locale" content={locale === 'en' ? 'en_US' : 'zh_CN'} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {homeAlternates && Astro.site && <>
+      <link rel="alternate" hreflang="zh-CN" href={new URL('/', Astro.site)} />
+      <link rel="alternate" hreflang="en" href={new URL('/en/', Astro.site)} />
+      <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />
+    </>}
     <link rel="icon" href={`${root}assets/favicon.svg`} type="image/svg+xml" />
     <title>{title}</title>
   </head>
   <body>
-    <a class="skip-link" href="#main">跳转到主要内容</a>
+    <a class="skip-link" href="#main">{t('跳转到主要内容')}</a>
     <slot />
   </body>
 </html>

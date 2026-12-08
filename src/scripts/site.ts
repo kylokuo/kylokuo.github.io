@@ -1,10 +1,12 @@
+import { translator } from '../i18n/ui';
+const t = translator(document.documentElement.lang === 'en' ? 'en' : 'zh');
 const menuButton = document.querySelector<HTMLButtonElement>('.menu-toggle');
 const mobileNav = document.querySelector<HTMLElement>('#mobile-nav');
 
 function setMenu(open: boolean) {
   if (!menuButton || !mobileNav) return;
   menuButton.setAttribute('aria-expanded', String(open));
-  menuButton.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单');
+  menuButton.setAttribute('aria-label', t(open ? '关闭导航菜单' : '打开导航菜单'));
   mobileNav.hidden = !open;
 }
 menuButton?.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
@@ -33,10 +35,10 @@ function filterContent(filter: string) {
   });
   filterButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === filter)));
   const emptyCopy: Record<string, [string, string]> = {
-    all: ['新的探索，正在路上。', '更多作品与记录，会陆续在这里分享。'],
-    project: ['新的想法，正在成形。', '作品整理后，会在这里与你分享。'],
-    paper: ['研究还在继续。', '论文整理后，会在这里与你分享。'],
-    writing: ['思考，值得慢慢记录。', '新的文章会陆续在这里分享。'],
+    all: [t('新的探索，正在路上。'), t('更多作品与记录，会陆续在这里分享。')],
+    project: [t('新的想法，正在成形。'), t('作品整理后，会在这里与你分享。')],
+    paper: [t('研究还在继续。'), t('论文整理后，会在这里与你分享。')],
+    writing: [t('思考，值得慢慢记录。'), t('新的文章会陆续在这里分享。')],
   };
   const [heading, description] = emptyCopy[filter] || emptyCopy.all;
   if (emptyState) {
@@ -46,7 +48,7 @@ function filterContent(filter: string) {
     if (h3) h3.textContent = heading;
     if (paragraph) paragraph.textContent = description;
   }
-  if (filterStatus) filterStatus.textContent = count ? `已显示 ${count} 项内容` : description;
+  if (filterStatus) filterStatus.textContent = count ? t('已显示 {count} 项内容').replace('{count}', String(count)) : description;
 }
 filterButtons.forEach(button => button.addEventListener('click', () => filterContent(button.dataset.filter || 'all')));
 document.querySelector('#show-all')?.addEventListener('click', () => {
@@ -68,11 +70,11 @@ copyButton?.addEventListener('click', async () => {
       const copied = document.execCommand('copy'); input.remove();
       if (!copied) throw new Error('Clipboard unavailable');
     }
-    if (copyStatus) copyStatus.textContent = '邮箱已复制，期待你的来信。';
+    if (copyStatus) copyStatus.textContent = t('邮箱已复制，期待你的来信。');
     copyButton.classList.add('copied');
-    copyButton.setAttribute('aria-label', '邮箱已复制，再次复制邮箱地址');
+    copyButton.setAttribute('aria-label', t('邮箱已复制，再次复制邮箱地址'));
   } catch {
-    if (copyStatus) copyStatus.textContent = `暂时无法复制，请直接选中邮箱地址，或点击邮箱发送邮件。`;
+    if (copyStatus) copyStatus.textContent = t('暂时无法复制，请直接选中邮箱地址，或点击邮箱发送邮件。');
   }
 });
 

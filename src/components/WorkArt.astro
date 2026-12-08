@@ -1,29 +1,31 @@
 ---
-interface Props { visual: string }
-const { visual } = Astro.props;
+import { translator, type Locale } from '../i18n/ui';
+interface Props { visual: string; locale?: Locale }
+const { visual, locale = 'zh' } = Astro.props;
+const t = translator(locale);
 ---
 <div class:list={['work-art', `art-${visual}`]} aria-hidden="true">
   {visual === 'preclin' && <>
     <div class="art-orbit"></div>
     <div class="mini-app preclin-app">
-      <div class="mini-app-top"><span class="mini-mark">予</span><span>予见</span><i>预约新可能</i></div>
-      <div class="mini-app-title">每一步，都更靠近。</div>
-      <div class="mini-flow"><span><b>✓</b>资料提交</span><em>—</em><span><b>✓</b>团队审核</span><em>—</em><span><b>↗</b>精准预约</span></div>
-      <div class="mini-app-bottom"><span class="mini-dot"></span>让合适的就医，及时发生。<span>↗</span></div>
+      <div class="mini-app-top"><span class="mini-mark">{t('予')}</span><span>{t('予见')}</span><i>{t('预约新可能')}</i></div>
+      <div class="mini-app-title">{t('每一步，都更靠近。')}</div>
+      <div class="mini-flow"><span><b>✓</b>{t('资料提交')}</span><em>—</em><span><b>✓</b>{t('团队审核')}</span><em>—</em><span><b>↗</b>{t('精准预约')}</span></div>
+      <div class="mini-app-bottom"><span class="mini-dot"></span>{t('让合适的就医，及时发生。')}<span>↗</span></div>
     </div>
   </>}
   {visual === 'complex' && <>
     <div class="plate-caption">ComplexLab<span>I / II / IV</span></div>
     <div class="well-plate">{Array.from({ length: 96 }, (_, i) => <i style={`--well:${(i * 7) % 11}`}></i>)}</div>
-    <div class="plate-note">从一块孔板，到清晰的结果。</div>
+    <div class="plate-note">{t('从一块孔板，到清晰的结果。')}</div>
   </>}
   {visual === 'mdt' && <>
     <div class="evidence-sheet back-sheet"></div>
-    <div class="evidence-sheet front-sheet"><div class="evidence-top"><span>E</span><b>Evidence, in focus.</b></div><div class="evidence-heading">让讨论，有据可循。</div><div class="evidence-line"></div><div class="evidence-line short"></div><div class="evidence-chip">临床问题 <span>→</span> 证据 <span>→</span> MDT</div></div>
+    <div class="evidence-sheet front-sheet"><div class="evidence-top"><span>E</span><b>Evidence, in focus.</b></div><div class="evidence-heading">{t('让讨论，有据可循。')}</div><div class="evidence-line"></div><div class="evidence-line short"></div><div class="evidence-chip">{t('临床问题')} <span>→</span> {t('证据')} <span>→</span> MDT</div></div>
   </>}
   {visual === 'kepu' && <>
-    <div class="speech speech-one">让医学知识，<br />更容易理解。<span>↗</span></div>
-    <div class="speech speech-two"><i></i><i></i><i></i><b>从内容，到对话。</b></div>
+    <div class="speech speech-one">{t('让医学知识，')}<br />{t('更容易理解。')}<span>↗</span></div>
+    <div class="speech speech-two"><i></i><i></i><i></i><b>{t('从内容，到对话。')}</b></div>
   </>}
-  {visual === 'document' && <div class="document-art"><span>随笔与记录</span><b>把思考，<br />留在这里。</b></div>}
+  {visual === 'document' && <div class="document-art"><span>{t('随笔与记录')}</span><b>{t('把思考，')}<br />{t('留在这里。')}</b></div>}
 </div>
